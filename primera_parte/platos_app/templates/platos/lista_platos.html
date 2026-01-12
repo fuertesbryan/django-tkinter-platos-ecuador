@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platos Típicos de Ecuador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .filters {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .filter-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .filter-group button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 23px;
+        }
+        
+        .filter-group button:hover {
+            background: #5568d3;
+        }
+        
+        .platos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .plato-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .plato-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+        
+        .plato-nombre {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .plato-region {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .plato-descripcion {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .plato-detalles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .detalle-item {
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        .detalle-item strong {
+            color: #333;
+        }
+        
+        .btn-ver-mas {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+        }
+        
+        .btn-ver-mas:hover {
+            background: #5e3a82;
+        }
+        
+        .no-platos {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .stats {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.1em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Platos Típicos de Ecuador</h1>
+        <p class="subtitle">Descubre la riqueza gastronómica del Ecuador</p>
+        
+        <div class="stats">
+            <strong>Total de platos registrados:</strong> {{ total_platos }}
+        </div>
+        
+        <div class="filters">
+            <form method="GET" style="display: flex; gap: 15px; flex-wrap: wrap; width: 100%;">
+                <div class="filter-group">
+                    <label for="region">Filtrar por Región:</label>
+                    <select name="region" id="region">
+                        <option value="">Todas las regiones</option>
+                        {% for valor, nombre in regiones %}
+                        <option value="{{ valor }}" {% if request.GET.region == valor %}selected{% endif %}>
+                            {{ nombre }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="vegetariano">Vegetarianos:</label>
+                    <select name="vegetariano" id="vegetariano">
+                        <option value="">Todos</option>
+                        <option value="si" {% if request.GET.vegetariano == 'si' %}selected{% endif %}>
+                            Solo vegetarianos
+                        </option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <button type="submit">Filtrar</button>
+                </div>
+            </form>
+        </div>
+        
+        {% if platos %}
+        <div class="platos-grid">
+            {% for plato in platos %}
+            <div class="plato-card">
+                <div class="plato-nombre">{{ plato.nombre }}</div>
+                <span class="plato-region">{{ plato.get_region_display }}</span>
+                
+                <p class="plato-descripcion">
+                    {{ plato.descripcion|truncatewords:20 }}
+                </p>
+                
+                <div class="plato-detalles">
+                    <div class="detalle-item">
+                        <strong>💰 Precio:</strong> ${{ plato.precio_aproximado }}
+                    </div>
+                    <div class="detalle-item">
+                        <strong>⏱️ Tiempo:</strong> {{ plato.tiempo_preparacion }} min
+                    </div>
+                    <div class="detalle-item">
+                        <strong>📊 Dificultad:</strong> {{ plato.get_dificultad_display }}
+                    </div>
+                    <div class="detalle-item">
+                        <strong>🌱 Vegetariano:</strong> {% if plato.es_vegetariano %}Sí{% else %}No{% endif %}
+                    </div>
+                </div>
+                
+                <a href="{% url 'platos:detalle_plato' plato.pk %}" class="btn-ver-mas">
+                    Ver detalles completos →
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-platos">
+            <p>😔 No se encontraron platos con los filtros seleccionados.</p>
+            <p>Intenta cambiar los filtros o <a href="{% url 'platos:lista_platos' %}">ver todos los platos</a>.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

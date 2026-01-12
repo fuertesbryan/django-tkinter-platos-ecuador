@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ plato.nombre }} - Platos Típicos Ecuador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .plato-titulo {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .plato-region {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .seccion {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .seccion-titulo {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .descripcion {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+        
+        .ingredientes {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: #555;
+            white-space: pre-line;
+        }
+        
+        .detalles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .detalle-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .detalle-icono {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .detalle-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .detalle-valor {
+            font-size: 1.3em;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+        
+        .badge-vegetariano {
+            background: #28a745;
+            color: white;
+        }
+        
+        .badge-no-vegetariano {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .badge-dificultad {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .metadata {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #888;
+            font-size: 0.9em;
+            text-align: center;
+        }
+        
+        .btn-volver {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+            font-size: 1.1em;
+        }
+        
+        .btn-volver:hover {
+            background: #5568d3;
+        }
+        
+        .acciones {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="plato-titulo">{{ plato.nombre }}</h1>
+            <span class="plato-region">{{ plato.get_region_display }}</span>
+            
+            <div style="margin-top: 15px;">
+                <span class="badge {% if plato.es_vegetariano %}badge-vegetariano{% else %}badge-no-vegetariano{% endif %}">
+                    {% if plato.es_vegetariano %}🌱 Vegetariano{% else %}🍖 No Vegetariano{% endif %}
+                </span>
+                <span class="badge badge-dificultad">
+                    📊 {{ plato.get_dificultad_display }}
+                </span>
+            </div>
+        </div>
+        
+        <div class="seccion">
+            <h2 class="seccion-titulo">📝 Descripción</h2>
+            <p class="descripcion">{{ plato.descripcion }}</p>
+        </div>
+        
+        <div class="seccion">
+            <h2 class="seccion-titulo">🥘 Ingredientes Principales</h2>
+            <p class="ingredientes">{{ plato.ingredientes }}</p>
+        </div>
+        
+        <div class="seccion">
+            <h2 class="seccion-titulo">ℹ️ Información Detallada</h2>
+            <div class="detalles-grid">
+                <div class="detalle-box">
+                    <div class="detalle-icono">💰</div>
+                    <div class="detalle-label">Precio Aproximado</div>
+                    <div class="detalle-valor">${{ plato.precio_aproximado }}</div>
+                </div>
+                
+                <div class="detalle-box">
+                    <div class="detalle-icono">⏱️</div>
+                    <div class="detalle-label">Tiempo de Preparación</div>
+                    <div class="detalle-valor">{{ plato.tiempo_preparacion }} min</div>
+                </div>
+                
+                <div class="detalle-box">
+                    <div class="detalle-icono">📊</div>
+                    <div class="detalle-label">Nivel de Dificultad</div>
+                    <div class="detalle-valor">{{ plato.get_dificultad_display }}</div>
+                </div>
+                
+                <div class="detalle-box">
+                    <div class="detalle-icono">🌎</div>
+                    <div class="detalle-label">Región de Origen</div>
+                    <div class="detalle-valor">{{ plato.get_region_display }}</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="metadata">
+            <p><strong>Fecha de registro:</strong> {{ plato.fecha_registro|date:"d/m/Y H:i" }}</p>
+            <p><strong>Última actualización:</strong> {{ plato.ultima_actualizacion|date:"d/m/Y H:i" }}</p>
+        </div>
+        
+        <div class="acciones">
+            <a href="{% url 'platos:lista_platos' %}" class="btn-volver">
+                ← Volver a la lista de platos
+            </a>
+        </div>
+    </div>
+</body>
+</html>
